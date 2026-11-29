@@ -18,6 +18,7 @@ const dflow = require("./lib/dflow");
 const magicRouter = require("./lib/magic-router");
 const { spinnersCommand } = require("./lib/spinners");
 const { coreAiCommand } = require("./lib/core-ai");
+const { computeCommand } = require("./lib/clawd-compute");
 const agentMode = require("./lib/mode");
 
 const pkg = require(path.join(ROOT, "package.json"));
@@ -38,6 +39,10 @@ Getting Started
 
 DFlow Routing
   nemoclawd dflow status         Show spot and prediction-market routing
+
+Clawd Compute
+  nemoclawd compute status       Show Clawd Compute MCP portal connection
+  nemoclawd compute tools        List portal tools (PumpAI, Perps, Musebook, Equities, Desk)
 
 Magic Router
   nemoclawd magic-router <task>  Pick provider/model/tools for a task
@@ -412,6 +417,14 @@ async function main() {
   }
   if (cmd === "dflow") {
     printDflowStatus(args.includes("--json"));
+    return;
+  }
+  if (cmd === "compute") {
+    try {
+      await computeCommand(args.slice(1));
+    } catch (err) {
+      fail(err && err.message ? err.message : String(err));
+    }
     return;
   }
   if (cmd === "magic-router" || cmd === "magic") {

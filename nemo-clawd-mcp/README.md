@@ -1,11 +1,11 @@
 # nemoclawd MCP Server
 
-xAI Grok powered Solana agentic tools with 32 MCP tools.
+xAI Grok powered Solana agentic tools with 35 MCP tools.
 
 ## Features
 
 - **xAI Grok Integration** — Chat, vision, image generation, X search, multi-agent research
-- **32 MCP Tools** — Solana market data, Helius RPC/DAS, Pump.fun trading, agent fleet
+- **35 MCP Tools** — Solana market data, Helius RPC/DAS, Pump.fun trading, agent fleet, and a fail-closed bridge to the Clawd Compute MCP portal
 - **Multi-Transport** — STDIO, Streamable HTTP (`/mcp`), and legacy SSE (`/sse`)
 
 ## Installation
@@ -142,6 +142,26 @@ For authenticated remote deployments, set `MCP_API_KEY` and send `Authorization:
 - `grok_x_search` — X/Twitter search
 - `grok_web_search` — Web search
 - `grok_deep_research` — Multi-agent research (4-16 agents)
+
+### Clawd Compute Bridge (3 tools)
+
+Connects this server to the Clawd Compute MCP portal at
+`https://mcp.clawdcompute.us/mcp` (PumpAI, Perps, Musebook, Equities,
+Clawd Desk, Backpack mirrors — 272 tools live on 2026-11-29).
+
+- `clawd_compute_status` — Portal reachability, server identity, live tool count, configured auth mode (booleans only)
+- `clawd_compute_list_tools` — Live portal tool listing (public catalog fallback)
+- `clawd_compute_call_tool` — Proxy one portal call, **fail-closed**: read-only-annotated tools, the verified portal meta tools, or `CLAWD_COMPUTE_TOOL_ALLOWLIST` entries only; trading/write tools are refused
+
+Environment (all optional; public reads work with none set):
+
+| Variable | Purpose |
+|----------|---------|
+| `CLAWD_COMPUTE_MCP_URL` | Portal MCP endpoint (default `https://mcp.clawdcompute.us/mcp`) |
+| `CLAWD_COMPUTE_CATALOG_URL` | Public catalog for discovery fallback |
+| `CLAWD_COMPUTE_ACCESS_TOKEN` | Clerk OAuth bearer token for gated tools |
+| `CLAWD_COMPUTE_SESSION` | Solana wallet-proof session (`X-Clawd-Session`) |
+| `CLAWD_COMPUTE_TOOL_ALLOWLIST` | Comma-separated extra tool names allowed for calls |
 
 ## Deploy to Fly.io
 

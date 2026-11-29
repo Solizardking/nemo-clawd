@@ -1,8 +1,10 @@
 /**
  * nemoclawd MCP Server
- * 
- * xAI Grok powered Solana agentic tools with 32 MCP tools.
- * Connects to Helius RPC/DAS and xAI Grok API for autonomous trading.
+ *
+ * xAI Grok powered Solana agentic tools with 35 MCP tools.
+ * Connects to Helius RPC/DAS and xAI Grok API for autonomous trading,
+ * and bridges to the Clawd Compute MCP portal
+ * (https://mcp.clawdcompute.us/mcp) via ./clawdcompute.ts.
  */
 
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
@@ -12,9 +14,14 @@ import {
   ListResourcesRequestSchema,
   ListPromptsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
+import {
+  callClawdComputeTool,
+  getClawdComputeStatus,
+  listClawdComputeTools,
+} from "./clawdcompute.js";
 
 export const SERVER_NAME = process.env.MCP_SERVER_NAME || "nemoclawd MCP Server";
-export const SERVER_VERSION = "0.1.0";
+export const SERVER_VERSION = "0.2.0";
 
 // Environment
 const XAI_API_KEY = process.env.XAI_API_KEY || "";
@@ -403,6 +410,45 @@ export const TOOLS = [
         agentCount: { type: "number", enum: [4, 16], description: "Number of agents (4 or 16)" },
       },
       required: ["query"],
+    },
+  },
+
+  // Clawd Compute bridge (mcp.clawdcompute.us)
+  {
+    name: "clawd_compute_status",
+    description:
+      "Connection status for the Clawd Compute MCP portal (mcp.clawdcompute.us): reachability, portal server identity, live tool count, and which auth mode is configured (public-read, Clerk OAuth token, or wallet-proof session). Never returns credential values.",
+    inputSchema: {
+      type: "object",
+      properties: {},
+    },
+  },
+  {
+    name: "clawd_compute_list_tools",
+    description:
+      "List the tools exposed by the Clawd Compute MCP portal (PumpAI, Perps, Musebook, Equities, Clawd Desk, Backpack mirrors). Uses the live MCP endpoint, falling back to the public clawdcompute.us/v1/tools catalog. Optionally filter by substring.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        filter: { type: "string", description: "Optional substring filter on tool names" },
+      },
+    },
+  },
+  {
+    name: "clawd_compute_call_tool",
+    description:
+      "Call one Clawd Compute portal tool by name. FAIL-CLOSED: only tools the portal annotates readOnlyHint, or names in CLAWD_COMPUTE_TOOL_ALLOWLIST, are proxied — trading/write tools are refused by design.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        tool: { type: "string", description: "Portal tool name, e.g. portal_identity" },
+        arguments: {
+          type: "object",
+          description: "Arguments for the portal tool",
+          additionalProperties: true,
+        },
+      },
+      required: ["tool"],
     },
   },
 ];
@@ -819,6 +865,41 @@ async function handleToolCall(name: string, args: Record<string, unknown>) {
           },
         ],
       };
+    }
+
+    // Clawd Compute bridge (mcp.clawdcompute.us)
+    case "clawd_compute_status": {
+      const status = await getClawdComputeStatus();
+      return {
+        content: [{ type: "text", text: JSON.stringify(status, null, 2) }],
+      };
+    }
+
+    case "clawd_compute_list_tools": {
+      const filter = (args.filter as string) || "";
+      const listed = await listClawdComputeTools();
+      const tools = filter
+        ? listed.tools.filter((t) => t.name.includes(filter))
+        : listed.tools;
+      return {
+        content: [
+          {
+            type: "text",
+            text: JSON.stringify(
+              { source: listed.source, endpoint: listed.endpoint, count: tools.length, tools },
+              null,
+              2,
+            ),
+          },
+        ],
+      };
+    }
+
+    case "clawd_compute_call_tool": {
+      const tool = args.tool as string;
+      const toolArgs = asJsonObject(args.arguments);
+      const outcome = await callClawdComputeTool(tool, toolArgs);
+      return outcome.result;
     }
 
     default:

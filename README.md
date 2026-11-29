@@ -15,9 +15,9 @@
   <img src="https://img.shields.io/badge/status-alpha-orange?style=flat-square" alt="Status">
   <img src="https://img.shields.io/badge/Solana-Mainnet-9945FF?style=flat-square&logo=solana&logoColor=white" alt="Solana">
   <img src="https://img.shields.io/badge/xAI-Grok%204.20-black?style=flat-square&logo=x" alt="xAI Grok">
-  <img src="https://img.shields.io/badge/MCP-31%20tools-blueviolet?style=flat-square" alt="MCP Tools">
+  <img src="https://img.shields.io/badge/MCP-35%20tools-blueviolet?style=flat-square" alt="MCP Tools">
   <img src="https://img.shields.io/badge/Multi--Agent-4--16%20agents-purple?style=flat-square" alt="Multi-Agent">
-  <img src="https://img.shields.io/badge/Tests-84%2F84%20passing-brightgreen?style=flat-square" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-116%2F116%20passing-brightgreen?style=flat-square" alt="Tests">
   <img src="https://img.shields.io/badge/Node-%3E%3D20-blue?style=flat-square" alt="Node">
 </p>
 
@@ -69,7 +69,7 @@ nemoclawd demo
 git clone https://github.com/Solizardking/nemo-clawd.git
 cd nemo-clawd
 
-# Node.js v25.6.1+ required
+# Node.js v20+ required (developed on v24)
 node --version   # ✓ should be ≥20
 
 # Dependencies already locked
@@ -83,18 +83,18 @@ node bin/nemoclawd.js doctor
 
 # Expected output:
 #   Nemo Clawd doctor
-#     Node.js: v25.6.1
-#     Package: @mawdbotsonsolana/nemoclawd@0.5.0
+#     Node.js: v24.22.1
+#     Package: @mawdbotsonsolana/nemoclawd@0.6.0
 #     DFlow: development: spot https://dev-quote-api.dflow.net/order, ...
 #     OK
 
-# 🧪 84 tests. Zero failures. Every time.
+# 🧪 116 tests. Zero failures. Every time.
 npm test
 
 # ✨ Output:
-#   ℹ tests 84
-#   ℹ suites 24
-#   ℹ pass 84
+#   ℹ tests 116
+#   ℹ suites 25
+#   ℹ pass 116
 #   ℹ fail 0
 #   ℹ duration_ms ~1680
 ```
@@ -129,7 +129,7 @@ curl -fsSL https://raw.githubusercontent.com/Solizardking/nemo-clawd/main/instal
 |---|---|
 | **xAI Grok Integration** | 4–16 Grok agents with web + X search, chat, vision, image gen, voice |
 | **$CLAWD Token** | Solana + Pump.fun native — your lobster's blood is crypto |
-| **31 MCP Tools** | Solana market data, trading, NFTs, Helius RPC/DAS, Pump.fun SDK |
+| **35 MCP Tools** | Solana market data, trading, NFTs, Helius RPC/DAS, Pump.fun SDK, plus a Clawd Compute bridge |
 | **Multi-Agent Research** | Grok agent swarms collaborating in real-time |
 | **Blockchain Buddies** 🧸 | 18 procedurally-generated species with trading personalities |
 | **Voice Mode** 🎙️ | xAI Grok Voice Agent API — text-to-speech, speech-to-text, custom voices |
@@ -139,8 +139,8 @@ curl -fsSL https://raw.githubusercontent.com/Solizardking/nemo-clawd/main/instal
 | **Pump.fun Integration** 🎯 | Bonding curves, token scanning, buy/sell quoting, graduations |
 | **47 Spinner Packs** 🎨 | Developer, pirate, shakespeare, gordon-ramsay, bob-ross, yoda… yes, really |
 | **12 Core AI Packages** 📦 | Helius MCP, Clawd Code, Clawd Grok, perps agent, knowledge base |
-| **84/84 Tests Passing** ✅ | Every push. Every PR. Every time. |
-| **Node.js v25.6.1** 🟢 | Latest and greatest runtime |
+| **116/116 Tests Passing** ✅ | Every push. Every PR. Every time. |
+| **Node.js ≥20** 🟢 | Developed on v24 |
 
 ---
 
@@ -156,8 +156,8 @@ node bin/nemoclawd.js doctor
 
 # ── Output ──────────────────────────────────────────────────
 # Nemo Clawd doctor
-#   Node.js: v25.6.1              ✅ Latest
-#   Package: @mawdbotsonsolana/nemoclawd@0.5.0  ✅ Installed
+#   Node.js: v24.22.1              ✅ Latest
+#   Package: @mawdbotsonsolana/nemoclawd@0.6.0  ✅ Installed
 #   DFlow: dev endpoints active   ✅ Routing ready
 #   OK                            ✅ All clear
 # ─────────────────────────────────────────────────────────────
@@ -187,9 +187,9 @@ node bin/nemoclawd.js spinners list
 # Outputs: 90s-kid, pirate, shakespeare, yoda, gordon-ramsay, 
 #          bob-ross, zombie, ninja, space, startup, meme ... 47 total ✅
 
-# 🧪 FULL TEST SUITE — 84/84 PASSING
+# 🧪 FULL TEST SUITE — 116/116 PASSING
 npm test
-# ℹ tests 84 | ℹ pass 84 | ℹ fail 0 | ℹ duration_ms ~1680 ✅
+# ℹ tests 116 | ℹ pass 116 | ℹ fail 0 ✅
 
 # 🏗️ TYPESCRIPT COMPILES CLEAN
 npm run build:plugin
@@ -283,7 +283,7 @@ nemoclawd demo
 <summary><strong>📋 Full command tree — expand to explore</strong></summary>
 
 ```
-nemoclawd 0.5.0
+nemoclawd 0.6.0
 
 Getting Started
   nemoclawd onboard              🚀 Configure and launch a Solana-native sandbox
@@ -351,7 +351,7 @@ Internal Runtime
 │   💰 $CLAWD Token ──────────── 8cHzQHUS2s2h8TzCmfqPKYiM4dSt4roa3n7MyRLApump│
 │   │                         Solana + Pump.fun native                        │
 │   │                                                                         │
-│   🛠️  31 MCP Tools ──────────── Solana market data, trading, NFTs           │
+│   🛠️  35 MCP Tools ──────────── Solana market data, trading, NFTs           │
 │   │                         Helius RPC/DAS, Pump.fun SDK                    │
 │   │                                                                         │
 │   🔬 Multi-Agent Research ── 4 or 16 Grok agents collaborating             │
@@ -970,7 +970,7 @@ Contact [support@x.ai](mailto:support@x.ai) with your team ID and CA certificate
 
 ---
 
-<h2 id="mcp-tools">🛠️ MCP TOOLS (31) 🛠️</h2>
+<h2 id="mcp-tools">🛠️ MCP TOOLS (35) 🛠️</h2>
 
 **Solana Market Data 🌊:**
 - `solana_price`, `solana_trending`, `solana_token_info`, `solana_wallet_pnl`
@@ -1030,6 +1030,46 @@ Contact [support@x.ai](mailto:support@x.ai) with your team ID and CA certificate
 | **Monitor** 📡 | `Monitor` | Helius WebSocket event listeners |
 
 ---
+
+## 🦞 Clawd Compute — connected
+
+nemoclawd is wired into the **Clawd Compute MCP portal** at
+`https://mcp.clawdcompute.us/mcp` — the fleet gateway that mirrors the
+PumpAI, Perps, Musebook, Equities, Clawd Desk, and Backpack MCP
+servers (**272 tools**, live count as of 2026-11-29).
+
+**CLI (discovery + status):**
+
+```bash
+nemoclawd compute status          # portal reachability, server identity, tool counts
+nemoclawd compute tools           # list portal tools
+nemoclawd compute tools --filter perps_
+```
+
+**MCP bridge (in `nemo-clawd-mcp`, tools 33–35 of 35):**
+
+| Tool | What it does |
+|------|--------------|
+| `clawd_compute_status` | Portal reachability, server identity, live tool count, configured auth mode (booleans only — never credential values) |
+| `clawd_compute_list_tools` | Live tool listing via MCP, with fallback to the public `clawdcompute.us/v1/tools` catalog |
+| `clawd_compute_call_tool` | Proxy one portal tool call — **fail-closed**: only tools the portal annotates `readOnlyHint`, the verified portal meta tools, or names in `CLAWD_COMPUTE_TOOL_ALLOWLIST` are proxied. Trading/write tools are refused by design. |
+
+**Auth.** Public read tools answer without credentials. Gated tools
+need one of (set in the MCP server's environment, never in the repo):
+
+- `CLAWD_COMPUTE_ACCESS_TOKEN` — Clerk OAuth access token
+  (issuer `clerk.clawdcompute.us`, resource `https://mcp.clawdcompute.us`), or
+- `CLAWD_COMPUTE_SESSION` — a Solana wallet-proof session
+  (`X-Clawd-Session` header) from signing the portal's SIWS-style
+  challenge with a $CLAWD-holding wallet.
+
+Optional: `CLAWD_COMPUTE_MCP_URL`, `CLAWD_COMPUTE_CATALOG_URL`,
+`CLAWD_COMPUTE_TOOL_ALLOWLIST` (comma-separated tool names).
+
+**Live home:** the project site is hosted at
+**https://nemo.clawdcompute.us** — this repo's `site/` plus the
+nemoclawd-mcp HTTP surface (`/mcp`, `/health`), with a live portal
+status at `/api/compute-status`.
 
 ---
 
@@ -1233,7 +1273,7 @@ cp .env.local .env
 
 ---
 
-<h2 id="tests">🧪 TEST STATUS — 84/84 PASSING 🧪</h2>
+<h2 id="tests">🧪 TEST STATUS — 116/116 PASSING 🧪</h2>
 
 <p align="center">
   <strong>Every commit. Every PR. Every time.</strong>

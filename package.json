@@ -1,6 +1,6 @@
 {
   "name": "@mawdbotsonsolana/nemoclawd",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "nemoclawd - Solana-native agentic trading engine with DFlow spot/prediction routing, $CLAWD token support, MCP tools, and Telegram trading bot.",
   "license": "Apache-2.0",
   "keywords": [
@@ -79,14 +79,14 @@
     "prepublishOnly": "npm run build && npm test"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
-    "commander": "^15.0.0",
+    "@types/node": "^22.20.7",
+    "commander": "^15.1.0",
     "typescript": "^5.6.0",
-    "vitest": "^4.1.8"
+    "vitest": "^4.1.12"
   },
   "dependencies": {
     "json5": "^2.2.3",
-    "tar": "^7.5.16"
+    "tar": "^7.5.24"
   },
   "files": [
     "bin/",
@@ -172,10 +172,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/x402agent/nemo-clawd.git"
+    "url": "git+https://github.com/Solizardking/nemo-clawd.git"
   },
-  "homepage": "https://nemo.nanosolana.com",
+  "homepage": "https://nemo.clawdcompute.us",
   "bugs": {
-    "url": "https://github.com/x402agent/nemo-clawd/issues"
+    "url": "https://github.com/Solizardking/nemo-clawd/issues"
   }
 }

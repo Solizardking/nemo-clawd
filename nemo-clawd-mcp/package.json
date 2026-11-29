@@ -1,7 +1,7 @@
 {
   "name": "@mawdbotsonsolana/nemoclawd-mcp",
-  "version": "0.1.0",
-  "description": "nemoclawd MCP Server — xAI Grok powered Solana agentic tools with 32 MCP tools",
+  "version": "0.2.0",
+  "description": "nemoclawd MCP Server — xAI Grok powered Solana agentic tools with 35 MCP tools, including a fail-closed bridge to the Clawd Compute MCP portal (mcp.clawdcompute.us)",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -18,14 +18,14 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.0.0",
-    "@solana/web3.js": "^1.98.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@solana/web3.js": "^1.99.0",
     "zod": "^3.22.0"
   },
   "devDependencies": {
-    "@types/node": "^22.0.0",
+    "@types/node": "^22.20.7",
     "typescript": "^5.6.0",
-    "vitest": "^4.1.9"
+    "vitest": "^4.1.12"
   },
   "overrides": {
     "jayson": {
